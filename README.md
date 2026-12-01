@@ -1,8 +1,8 @@
-# Impressum – Agentur-Credit (20 Entwürfe)
+# Impressum – Agentur-Credit (19 Entwürfe)
 
-Twenty animated design options for the "Konzept, Design und Umsetzung" credit section on the Impressum page.
+Nineteen animated design options for the "Konzept, Design und Umsetzung" credit section on the Impressum page.
 
-- `index.html` – shows all twenty designs together
+- `index.html` – shows all nineteen designs together
 - `designs/01-welle.html` – light card with a flowing wave panel
 - `designs/02-spotlight.html` – cursor glow, the three steps light up on scroll
 - `designs/03-glas.html` – frosted glass card over slowly drifting colour blobs
@@ -17,17 +17,16 @@ Twenty animated design options for the "Konzept, Design und Umsetzung" credit se
 - `designs/12-raster.html` – Swiss grid layout over a dot grid with a soft light band
 - `designs/13-atelier.html` – classic cream card with double border and italic serif type
 - `designs/14-code.html` – code editor window showing the credit as code with a blinking cursor
-- `designs/15-neon.html` – neon sign lettering on a dark wall, one word flickers now and then
-- `designs/16-stapel.html` – main card with two coloured cards behind it that fan out on hover
-- `designs/17-magnet.html` – calm layout with a round button that is pulled toward the mouse
-- `designs/18-bento.html` – bento tile grid with logo, title, year, name and button tiles
-- `designs/19-topografie.html` – dark panel with slowly flowing contour lines like a map
-- `designs/20-wende.html` – card that flips on hover or tap: logo and title in front, name and button on the back
+- `designs/15-stapel.html` – main card with two coloured cards behind it that fan out on hover
+- `designs/16-magnet.html` – calm layout with a round button that is pulled toward the mouse
+- `designs/17-bento.html` – bento tile grid with logo, title, year, name and button tiles
+- `designs/18-topografie.html` – dark panel with slowly flowing contour lines like a map
+- `designs/19-wende.html` – card that flips on hover or tap: logo and title in front, name and button on the back
 - `assets/lm-logo.png` – logo (cropped from a screenshot; swap in the original file for best sharpness)
 
 ## Using a design in WordPress / Elementor
 
-Each design file is self-contained. Copy the `<style>` block, the `<section>` and (for 02, 04, 07, 08, 17, 19 and 20) the `<script>` into an HTML widget. Then:
+Each design file is self-contained. Copy the `<style>` block, the `<section>` and (for 02, 04, 07, 08, 16, 18 and 19) the `<script>` into an HTML widget. Then:
 
 1. Replace `../assets/lm-logo.png` with the logo URL from the media library.
 2. Check the agency link (`https://www.landsberger-medienagentur.de`) and change it if needed.
@@ -43,3 +42,4 @@ These directions were rejected. New designs should not reuse their idea:
 - Signatur – logo that writes itself like a signature, then a line
 - Stempel – round badge with a text ring turning around the logo
 - Auftritt – compact card where everything appears in sequence and replays on hover
+- Neon – glowing neon-sign lettering on a dark wall with a flickering word
