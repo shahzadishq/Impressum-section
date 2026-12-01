@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Impressum Credit – 19 Topografie</title>
+<title>Impressum Credit – 19 Signal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
 <style>
   body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
 
-  /* ===== Design 19 – Topografie ===== */
+  /* ===== Design 19 – Signal ===== */
   .lm-topo {
     --lm-cyan: #18c8ec;
     --lm-teal: #2ee6c8;
@@ -23,19 +23,44 @@
     background: linear-gradient(135deg, #0a1a24 0%, #0b2230 50%, #08151d 100%);
     display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: end;
   }
-  .lm-topo__lines { position: absolute; z-index: -1; width: 80%; height: 170%; right: -14%; top: -35%; }
-  .lm-topo__lines path {
-    fill: none; stroke-width: 1;
-    stroke-dasharray: 6 10;
-    animation: lm-topo-flow 18s linear infinite;
+  /* location ping: a glowing point with signal rings spreading out */
+  .lm-topo__ping {
+    position: absolute; z-index: -1; pointer-events: none;
+    left: 74%; top: 42%; width: 0; height: 0;
   }
-  .lm-topo__lines path:nth-child(even) { animation-direction: reverse; animation-duration: 26s; }
-  @keyframes lm-topo-flow { to { stroke-dashoffset: -320; } }
-  .lm-topo__lines g { transform-box: view-box; transform-origin: 50% 50%; animation: lm-topo-drift 40s ease-in-out infinite alternate; }
-  @keyframes lm-topo-drift { to { transform: rotate(8deg) scale(1.06); } }
+  .lm-topo__ping::before {            /* faint dot grid around the point */
+    content: ""; position: absolute; left: -360px; top: -360px; width: 720px; height: 720px;
+    background-image: radial-gradient(circle, rgba(24,200,236,.35) 1px, transparent 1.5px);
+    background-size: 18px 18px;
+    -webkit-mask: radial-gradient(circle, #000 0%, transparent 62%);
+            mask: radial-gradient(circle, #000 0%, transparent 62%);
+  }
+  .lm-topo__ring {
+    position: absolute; left: -260px; top: -260px; width: 520px; height: 520px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(24,200,236,.75);
+    box-shadow: 0 0 24px rgba(24,200,236,.18) inset;
+    transform: scale(.04); opacity: 0;
+    animation: lm-topo-ring 6s cubic-bezier(.2,.6,.3,1) infinite;
+  }
+  .lm-topo__ring:nth-child(2) { animation-delay: 1.5s; border-color: rgba(46,230,200,.5); }
+  .lm-topo__ring:nth-child(3) { animation-delay: 3s; }
+  .lm-topo__ring:nth-child(4) { animation-delay: 4.5s; border-color: rgba(30,143,240,.55); }
+  @keyframes lm-topo-ring {
+    0% { transform: scale(.04); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: scale(1); opacity: 0; }
+  }
+  .lm-topo__dot {
+    position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(24,200,236,.35), 0 0 22px 6px rgba(24,200,236,.7);
+    animation: lm-topo-beat 1.5s ease-in-out infinite;
+  }
+  @keyframes lm-topo-beat { 50% { box-shadow: 0 0 0 8px rgba(24,200,236,.15), 0 0 30px 10px rgba(24,200,236,.55); } }
   .lm-topo::after {
     content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-    background: linear-gradient(90deg, rgba(10,26,36,.96) 0%, rgba(10,26,36,.7) 45%, rgba(10,26,36,0) 80%);
+    background: linear-gradient(90deg, rgba(10,26,36,.96) 0%, rgba(10,26,36,.6) 40%, rgba(10,26,36,0) 66%);
   }
 
   .lm-topo__logo { width: 94px; height: auto; display: block; margin-bottom: 26px; }
@@ -56,27 +81,25 @@
 
   @media (max-width: 700px) {
     .lm-topo { grid-template-columns: 1fr; padding: 38px 24px; gap: 26px; }
-    .lm-topo__lines { width: 150%; right: -50%; opacity: .7; }
-    .lm-topo::after { background: linear-gradient(180deg, rgba(10,26,36,.4), rgba(10,26,36,.9)); }
+    .lm-topo__ping { left: 78%; top: 22%; }
+    .lm-topo::after { background: linear-gradient(180deg, rgba(10,26,36,.15) 30%, rgba(10,26,36,.9) 70%); }
     .lm-topo__title { font-size: 25px; }
     .lm-topo__btn { justify-self: start; white-space: normal; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .lm-topo__lines path, .lm-topo__lines g { animation: none; }
+    .lm-topo__ring, .lm-topo__dot { animation: none; }
+    .lm-topo__ring:nth-child(1) { transform: scale(.35); opacity: .6; }
+    .lm-topo__ring:nth-child(2) { transform: scale(.65); opacity: .35; }
   }
 </style>
 </head>
 <body>
 
 <section class="lm-topo" aria-label="Konzept, Design und Umsetzung">
-  <svg class="lm-topo__lines" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="lm-topo-grad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#1e8ff0"/><stop offset=".5" stop-color="#18c8ec"/><stop offset="1" stop-color="#2ee6c8"/>
-      </linearGradient>
-    </defs>
-    <g></g>
-  </svg>
+  <div class="lm-topo__ping" aria-hidden="true">
+    <span class="lm-topo__ring"></span><span class="lm-topo__ring"></span><span class="lm-topo__ring"></span><span class="lm-topo__ring"></span>
+    <span class="lm-topo__dot"></span>
+  </div>
   <div>
     <img class="lm-topo__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
     <p class="lm-topo__coord" aria-hidden="true">48.05° N — 10.87° O · Landsberg</p>
@@ -88,35 +111,6 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
   </a>
 </section>
-
-<script>
-(function () {
-  // build smooth, irregular contour rings (like a height map)
-  var g = document.querySelector('.lm-topo__lines g');
-  if (!g) return;
-  var NS = 'http://www.w3.org/2000/svg', rings = 14, steps = 72, out = '';
-  for (var i = 1; i <= rings; i++) {
-    var base = i * 20, pts = [];
-    for (var s = 0; s < steps; s++) {
-      var a = s / steps * Math.PI * 2;
-      var r = base + Math.sin(a * 3 + i * .6) * (6 + i * 1.1) + Math.cos(a * 2 - i * .4) * (4 + i * .8) + Math.sin(a * 5 + i) * 3;
-      pts.push([300 + Math.cos(a) * r * 1.15, 300 + Math.sin(a) * r]);
-    }
-    var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
-    for (var k = 0; k < steps; k++) {
-      var p0 = pts[(k - 1 + steps) % steps], p1 = pts[k], p2 = pts[(k + 1) % steps], p3 = pts[(k + 2) % steps];
-      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' +
-           (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' +
-           p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
-    }
-    var path = document.createElementNS(NS, 'path');
-    path.setAttribute('d', d + 'Z');
-    path.setAttribute('stroke', 'url(#lm-topo-grad)');
-    path.setAttribute('stroke-opacity', (0.85 - i * 0.04).toFixed(2));
-    g.appendChild(path);
-  }
-})();
-</script>
 
 </body>
 </html>
