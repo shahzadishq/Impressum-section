@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 13 Atelier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,400&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 13 – Atelier ===== */
+  .lm-atelier {
+    --lm-cyan: #18c8ec;
+    --lm-teal: #2ee6c8;
+    --lm-blue: #1e8ff0;
+    --lm-ink: #1c1b19;
+    --lm-cream: #f6f2ea;
+    position: relative;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 50px 40px 46px;
+    background: var(--lm-cream);
+    color: var(--lm-ink);
+    text-align: center;
+  }
+  .lm-atelier::before, .lm-atelier::after {           /* fine double border */
+    content: ""; position: absolute; pointer-events: none;
+    border: 1px solid rgba(28,27,25,.28);
+  }
+  .lm-atelier::before { inset: 12px; }
+  .lm-atelier::after { inset: 17px; border-color: rgba(28,27,25,.12); }
+
+  .lm-atelier__logo { width: 90px; height: auto; display: block; margin: 0 auto 18px; }
+  .lm-atelier__kicker { margin: 0 0 8px; font-size: 11px; font-weight: 700; letter-spacing: .38em; text-transform: uppercase; color: #8a8478; }
+  .lm-atelier__title {
+    margin: 0;
+    font-family: "Cormorant Garamond", Georgia, serif; font-style: italic; font-weight: 400;
+    font-size: clamp(32px, 5.4vw, 48px); line-height: 1.1;
+  }
+  .lm-atelier__rule { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 22px auto; }
+  .lm-atelier__rule span {
+    width: 90px; height: 1px;
+    background: linear-gradient(90deg, transparent, var(--lm-blue), var(--lm-cyan));
+    transform-origin: right; animation: lm-atelier-breathe 5s ease-in-out infinite;
+  }
+  .lm-atelier__rule span:last-child { background: linear-gradient(90deg, var(--lm-cyan), var(--lm-teal), transparent); transform-origin: left; }
+  .lm-atelier__rule i { width: 7px; height: 7px; transform: rotate(45deg); background: linear-gradient(135deg, var(--lm-blue), var(--lm-teal)); }
+  @keyframes lm-atelier-breathe { 0%,100% { transform: scaleX(.55); opacity: .7; } 50% { transform: scaleX(1); opacity: 1; } }
+
+  .lm-atelier__text {
+    margin: 0 0 26px;
+    font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500;
+    font-size: 19px; line-height: 1.5; letter-spacing: .06em; color: #4d4a44;
+  }
+  .lm-atelier__text small { display: block; font-family: "Lato", sans-serif; font-size: 11px; letter-spacing: .3em; text-transform: uppercase; color: #8a8478; margin-top: 4px; }
+  .lm-atelier__btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 14px 28px;
+    border: 1px solid var(--lm-ink);
+    color: var(--lm-ink); text-decoration: none;
+    font-size: 12px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
+    background: linear-gradient(var(--lm-ink), var(--lm-ink)) left / 0% 100% no-repeat;
+    transition: background-size .5s cubic-bezier(.65,0,.35,1), color .4s;
+  }
+  .lm-atelier__btn:hover { background-size: 100% 100%; color: var(--lm-cream); }
+  .lm-atelier__btn svg { width: 14px; height: 14px; }
+  .lm-atelier__btn:focus-visible { outline: 2px solid var(--lm-blue); outline-offset: 4px; }
+
+  @media (max-width: 560px) {
+    .lm-atelier { padding: 44px 26px 40px; }
+    .lm-atelier__btn { letter-spacing: .14em; padding: 14px 18px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-atelier__rule span { animation: none; }
+    .lm-atelier__btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-atelier" aria-label="Konzept, Design und Umsetzung">
+  <img class="lm-atelier__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+  <p class="lm-atelier__kicker">Mit Sorgfalt gestaltet</p>
+  <h3 class="lm-atelier__title">Konzept, Design und Umsetzung</h3>
+  <div class="lm-atelier__rule" aria-hidden="true"><span></span><i></i><span></span></div>
+  <p class="lm-atelier__text">Landsberger Medienagentur — Ioan Meyer<small>© 2026 Copyright</small></p>
+  <a class="lm-atelier__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+    Website der Agentur besuchen
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+</body>
+</html>

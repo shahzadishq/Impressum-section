@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 08 Netz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 08 – Netz ===== */
+  .lm-net {
+    --lm-cyan: #18c8ec;
+    --lm-teal: #2ee6c8;
+    --lm-blue: #1e8ff0;
+    position: relative; overflow: hidden;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 56px 40px;
+    border-radius: 20px;
+    background: radial-gradient(90% 120% at 50% 0%, #0f2537 0%, #08121c 60%, #05090e 100%);
+    text-align: center;
+    isolation: isolate;
+  }
+  .lm-net__canvas { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; }
+  .lm-net::after {                    /* soft fade so text always stays readable */
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(48% 60% at 50% 50%, rgba(5,9,14,.85), transparent 75%);
+  }
+  .lm-net__logo { width: 104px; height: auto; display: block; margin: 0 auto 20px; filter: drop-shadow(0 0 22px rgba(24,200,236,.35)); }
+  .lm-net__title { margin: 0 0 10px; font-size: 28px; font-weight: 900; color: #fff; line-height: 1.2; }
+  .lm-net__text { margin: 0 0 28px; font-size: 15px; line-height: 1.6; color: #94a3b1; letter-spacing: .02em; }
+  .lm-net__btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 26px; border-radius: 999px;
+    color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+    border: 1px solid rgba(24,200,236,.55);
+    background: rgba(24,200,236,.08);
+    box-shadow: 0 0 0 0 rgba(24,200,236,0);
+    transition: background .3s, box-shadow .3s, border-color .3s;
+  }
+  .lm-net__btn:hover { background: rgba(24,200,236,.18); border-color: var(--lm-cyan); box-shadow: 0 0 28px -4px rgba(24,200,236,.6); }
+  .lm-net__btn svg { width: 16px; height: 16px; transition: transform .25s; }
+  .lm-net__btn:hover svg { transform: translateX(3px); }
+  .lm-net__btn:focus-visible { outline: 3px solid var(--lm-teal); outline-offset: 3px; }
+
+  @media (max-width: 600px) {
+    .lm-net { padding: 46px 22px; }
+    .lm-net__title { font-size: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-net" aria-label="Konzept, Design und Umsetzung">
+  <canvas class="lm-net__canvas" aria-hidden="true"></canvas>
+  <img class="lm-net__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+  <h3 class="lm-net__title">Konzept, Design und Umsetzung</h3>
+  <p class="lm-net__text">Landsberger Medienagentur — Ioan Meyer<br>© 2026 Copyright</p>
+  <a class="lm-net__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+    Website der Agentur besuchen
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+<script>
+(function () {
+  var el = document.querySelector('.lm-net');
+  if (!el) return;
+  var cv = el.querySelector('.lm-net__canvas'), ctx = cv.getContext('2d');
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var pts = [], w = 0, h = 0, mouse = null, running = false, raf = 0;
+  var colors = ['30,143,240', '24,200,236', '46,230,200'];
+
+  function size() {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = el.clientWidth; h = el.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(70, Math.max(26, w * h / 9000)));
+    pts = [];
+    for (var i = 0; i < n; i++) {
+      pts.push({ x: Math.random() * w, y: Math.random() * h,
+        vx: (Math.random() - .5) * .28, vy: (Math.random() - .5) * .28,
+        c: colors[i % 3], r: Math.random() * 1.4 + .8 });
+    }
+  }
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    var max = 130;
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i];
+      if (!still) {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > w) p.vx *= -1;
+        if (p.y < 0 || p.y > h) p.vy *= -1;
+      }
+      for (var j = i + 1; j < pts.length; j++) {
+        var q = pts[j], dx = p.x - q.x, dy = p.y - q.y, d = Math.sqrt(dx * dx + dy * dy);
+        if (d < max) {
+          ctx.strokeStyle = 'rgba(' + p.c + ',' + (1 - d / max) * .35 + ')';
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke();
+        }
+      }
+      if (mouse) {
+        var mx = p.x - mouse.x, my = p.y - mouse.y, md = Math.sqrt(mx * mx + my * my);
+        if (md < 170) {
+          ctx.strokeStyle = 'rgba(' + p.c + ',' + (1 - md / 170) * .7 + ')';
+          ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke();
+        }
+      }
+      ctx.fillStyle = 'rgba(' + p.c + ',.9)';
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+    }
+    if (running && !still) raf = requestAnimationFrame(draw);
+  }
+  function start() { if (running) return; running = true; draw(); }
+  function stop() { running = false; cancelAnimationFrame(raf); }
+
+  size(); draw();
+  window.addEventListener('resize', function () { size(); draw(); });
+  el.addEventListener('pointermove', function (e) {
+    var r = el.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top };
+    if (still) draw();
+  });
+  el.addEventListener('pointerleave', function () { mouse = null; if (still) draw(); });
+  // only animate while the section is on screen
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (en) { en[0].isIntersecting ? start() : stop(); }).observe(el);
+  } else { start(); }
+})();
+</script>
+
+</body>
+</html>

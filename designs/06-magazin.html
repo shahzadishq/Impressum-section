@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 06 Magazin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;1,9..144,300&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 06 – Magazin ===== */
+  .lm-mag {
+    --lm-cyan: #18c8ec;
+    --lm-teal: #2ee6c8;
+    --lm-blue: #1e8ff0;
+    --lm-ink: #16181b;
+    --lm-paper: #faf8f4;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 34px 44px 30px;
+    background: var(--lm-paper);
+    color: var(--lm-ink);
+    border-top: 3px solid var(--lm-ink);
+  }
+  .lm-mag__meta {
+    display: flex; justify-content: space-between; gap: 16px;
+    padding-bottom: 14px; border-bottom: 1px solid rgba(22,24,27,.18);
+    font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #6b6f74;
+  }
+  .lm-mag__title {
+    margin: 26px 0 30px;
+    font-family: "Fraunces", Georgia, serif; font-weight: 300;
+    font-size: clamp(34px, 6vw, 62px); line-height: 1.02; letter-spacing: -.02em;
+  }
+  .lm-mag__title em {
+    font-style: italic;
+    background: linear-gradient(90deg, var(--lm-blue), var(--lm-cyan) 60%, var(--lm-teal));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .lm-mag__cols {
+    display: grid; grid-template-columns: repeat(3, minmax(0,1fr));
+    border-top: 1px solid rgba(22,24,27,.18); border-bottom: 1px solid rgba(22,24,27,.18);
+    margin: 0; padding: 0; list-style: none;
+  }
+  .lm-mag__cols li { padding: 18px 20px 18px 0; }
+  .lm-mag__cols li + li { padding-left: 20px; border-left: 1px solid rgba(22,24,27,.18); }
+  .lm-mag__num { display: block; font-family: "Fraunces", Georgia, serif; font-size: 13px; color: var(--lm-blue); margin-bottom: 6px; }
+  .lm-mag__word { display: block; font-family: "Fraunces", Georgia, serif; font-weight: 500; font-size: 21px; }
+  .lm-mag__note { display: block; margin-top: 4px; font-size: 13px; color: #6b6f74; }
+
+  .lm-mag__foot { display: flex; align-items: center; gap: 22px; margin-top: 22px; flex-wrap: wrap; }
+  .lm-mag__logo { width: 76px; height: auto; display: block; }
+  .lm-mag__text { margin: 0; flex: 1 1 220px; font-size: 14px; line-height: 1.6; color: #50555b; letter-spacing: .02em; }
+  .lm-mag__link {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-family: "Fraunces", Georgia, serif; font-style: italic; font-size: 19px;
+    color: var(--lm-ink); text-decoration: none;
+    background: linear-gradient(90deg, var(--lm-blue), var(--lm-cyan)) left bottom / 0% 2px no-repeat,
+                linear-gradient(rgba(22,24,27,.35), rgba(22,24,27,.35)) left bottom / 100% 1px no-repeat;
+    padding-bottom: 4px;
+    transition: background-size .5s cubic-bezier(.65,0,.35,1);
+  }
+  .lm-mag__link:hover { background-size: 100% 2px, 100% 1px; }
+  .lm-mag__link svg { width: 16px; height: 16px; transition: transform .3s; }
+  .lm-mag__link:hover svg { transform: translateX(4px); }
+  .lm-mag__link:focus-visible { outline: 2px solid var(--lm-blue); outline-offset: 4px; }
+
+  @media (max-width: 640px) {
+    .lm-mag { padding: 26px 22px 24px; }
+    .lm-mag__meta span:last-child { display: none; }
+    .lm-mag__cols { grid-template-columns: 1fr; }
+    .lm-mag__cols li, .lm-mag__cols li + li { padding: 14px 0; border-left: 0; }
+    .lm-mag__cols li + li { border-top: 1px solid rgba(22,24,27,.18); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-mag__link, .lm-mag__link svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-mag" aria-label="Konzept, Design und Umsetzung">
+  <div class="lm-mag__meta"><span>Impressum — Credits</span><span>Ausgabe 2026</span></div>
+  <h3 class="lm-mag__title">Konzept, Design <em>und</em> Umsetzung</h3>
+  <ul class="lm-mag__cols" aria-hidden="true">
+    <li><span class="lm-mag__num">01</span><span class="lm-mag__word">Konzept</span><span class="lm-mag__note">Idee &amp; Strategie</span></li>
+    <li><span class="lm-mag__num">02</span><span class="lm-mag__word">Design</span><span class="lm-mag__note">Gestaltung &amp; Marke</span></li>
+    <li><span class="lm-mag__num">03</span><span class="lm-mag__word">Umsetzung</span><span class="lm-mag__note">Code &amp; Launch</span></li>
+  </ul>
+  <div class="lm-mag__foot">
+    <img class="lm-mag__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+    <p class="lm-mag__text">Landsberger Medienagentur — Ioan Meyer<br>© 2026 Copyright</p>
+    <a class="lm-mag__link" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+      Website der Agentur besuchen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+</body>
+</html>

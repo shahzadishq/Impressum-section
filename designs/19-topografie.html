@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 19 Topografie</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 19 – Topografie ===== */
+  .lm-topo {
+    --lm-cyan: #18c8ec;
+    --lm-teal: #2ee6c8;
+    --lm-blue: #1e8ff0;
+    position: relative; overflow: hidden; isolation: isolate;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 48px 52px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #0a1a24 0%, #0b2230 50%, #08151d 100%);
+    display: grid; grid-template-columns: 1fr auto; gap: 36px; align-items: end;
+  }
+  .lm-topo__lines { position: absolute; z-index: -1; width: 80%; height: 170%; right: -14%; top: -35%; }
+  .lm-topo__lines path {
+    fill: none; stroke-width: 1;
+    stroke-dasharray: 6 10;
+    animation: lm-topo-flow 18s linear infinite;
+  }
+  .lm-topo__lines path:nth-child(even) { animation-direction: reverse; animation-duration: 26s; }
+  @keyframes lm-topo-flow { to { stroke-dashoffset: -320; } }
+  .lm-topo__lines g { transform-box: view-box; transform-origin: 50% 50%; animation: lm-topo-drift 40s ease-in-out infinite alternate; }
+  @keyframes lm-topo-drift { to { transform: rotate(8deg) scale(1.06); } }
+  .lm-topo::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(90deg, rgba(10,26,36,.96) 0%, rgba(10,26,36,.7) 45%, rgba(10,26,36,0) 80%);
+  }
+
+  .lm-topo__logo { width: 94px; height: auto; display: block; margin-bottom: 26px; }
+  .lm-topo__coord { margin: 0 0 12px; font-size: 11px; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--lm-teal); }
+  .lm-topo__title { margin: 0 0 10px; font-size: 30px; font-weight: 900; line-height: 1.15; color: #fff; }
+  .lm-topo__text { margin: 0; font-size: 15px; line-height: 1.6; color: #93a9b6; letter-spacing: .02em; }
+  .lm-topo__btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 24px; border-radius: 10px;
+    background: #fff; color: #0a1a24;
+    font-weight: 700; font-size: 15px; text-decoration: none; white-space: nowrap;
+    transition: background .3s, transform .3s;
+  }
+  .lm-topo__btn:hover { background: var(--lm-teal); transform: translateY(-2px); }
+  .lm-topo__btn svg { width: 16px; height: 16px; transition: transform .25s; }
+  .lm-topo__btn:hover svg { transform: translateX(3px); }
+  .lm-topo__btn:focus-visible { outline: 3px solid var(--lm-cyan); outline-offset: 3px; }
+
+  @media (max-width: 700px) {
+    .lm-topo { grid-template-columns: 1fr; padding: 38px 24px; gap: 26px; }
+    .lm-topo__lines { width: 150%; right: -50%; opacity: .7; }
+    .lm-topo::after { background: linear-gradient(180deg, rgba(10,26,36,.4), rgba(10,26,36,.9)); }
+    .lm-topo__title { font-size: 25px; }
+    .lm-topo__btn { justify-self: start; white-space: normal; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-topo__lines path, .lm-topo__lines g { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-topo" aria-label="Konzept, Design und Umsetzung">
+  <svg class="lm-topo__lines" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <linearGradient id="lm-topo-grad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#1e8ff0"/><stop offset=".5" stop-color="#18c8ec"/><stop offset="1" stop-color="#2ee6c8"/>
+      </linearGradient>
+    </defs>
+    <g></g>
+  </svg>
+  <div>
+    <img class="lm-topo__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+    <p class="lm-topo__coord" aria-hidden="true">48.05° N — 10.87° O · Landsberg</p>
+    <h3 class="lm-topo__title">Konzept, Design und Umsetzung</h3>
+    <p class="lm-topo__text">Landsberger Medienagentur — Ioan Meyer<br>© 2026 Copyright</p>
+  </div>
+  <a class="lm-topo__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+    Website der Agentur besuchen
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+<script>
+(function () {
+  // build smooth, irregular contour rings (like a height map)
+  var g = document.querySelector('.lm-topo__lines g');
+  if (!g) return;
+  var NS = 'http://www.w3.org/2000/svg', rings = 14, steps = 72, out = '';
+  for (var i = 1; i <= rings; i++) {
+    var base = i * 20, pts = [];
+    for (var s = 0; s < steps; s++) {
+      var a = s / steps * Math.PI * 2;
+      var r = base + Math.sin(a * 3 + i * .6) * (6 + i * 1.1) + Math.cos(a * 2 - i * .4) * (4 + i * .8) + Math.sin(a * 5 + i) * 3;
+      pts.push([300 + Math.cos(a) * r * 1.15, 300 + Math.sin(a) * r]);
+    }
+    var d = 'M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1);
+    for (var k = 0; k < steps; k++) {
+      var p0 = pts[(k - 1 + steps) % steps], p1 = pts[k], p2 = pts[(k + 1) % steps], p3 = pts[(k + 2) % steps];
+      d += ' C' + (p1[0] + (p2[0] - p0[0]) / 6).toFixed(1) + ' ' + (p1[1] + (p2[1] - p0[1]) / 6).toFixed(1) + ' ' +
+           (p2[0] - (p3[0] - p1[0]) / 6).toFixed(1) + ' ' + (p2[1] - (p3[1] - p1[1]) / 6).toFixed(1) + ' ' +
+           p2[0].toFixed(1) + ' ' + p2[1].toFixed(1);
+    }
+    var path = document.createElementNS(NS, 'path');
+    path.setAttribute('d', d + 'Z');
+    path.setAttribute('stroke', 'url(#lm-topo-grad)');
+    path.setAttribute('stroke-opacity', (0.85 - i * 0.04).toFixed(2));
+    g.appendChild(path);
+  }
+})();
+</script>
+
+</body>
+</html>

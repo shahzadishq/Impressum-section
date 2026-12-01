@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 15 Neon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 15 – Neon ===== */
+  .lm-neon {
+    --lm-cyan: #18c8ec;
+    --lm-teal: #2ee6c8;
+    --lm-blue: #1e8ff0;
+    position: relative; overflow: hidden;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 58px 40px 50px;
+    border-radius: 18px;
+    text-align: center;
+    background:
+      radial-gradient(60% 70% at 50% 40%, rgba(24,200,236,.10), transparent 70%),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 2px, transparent 2px 4px),
+      #0a0c10;
+  }
+  .lm-neon__logo {
+    width: 110px; height: auto; display: block; margin: 0 auto 22px;
+    filter: drop-shadow(0 0 6px rgba(24,200,236,.8)) drop-shadow(0 0 22px rgba(30,143,240,.55));
+    animation: lm-neon-hum 6s ease-in-out infinite;
+  }
+  @keyframes lm-neon-hum { 0%,100% { opacity: 1; } 50% { opacity: .86; } }
+  .lm-neon__title {
+    margin: 0 0 14px;
+    font-weight: 300; font-size: clamp(28px, 5vw, 44px); line-height: 1.15; letter-spacing: .04em;
+    color: #e9fdff;
+    text-shadow: 0 0 4px #fff, 0 0 12px var(--lm-cyan), 0 0 28px var(--lm-cyan), 0 0 52px var(--lm-blue);
+  }
+  .lm-neon__title .f { animation: lm-neon-flicker 7s linear infinite; }
+  @keyframes lm-neon-flicker {
+    0%, 91%, 93%, 95.5%, 100% { opacity: 1; }
+    92%, 94.5% { opacity: .35; text-shadow: none; }
+  }
+  .lm-neon__text { margin: 0 0 30px; font-size: 15px; line-height: 1.7; color: #8d9aa7; letter-spacing: .08em; }
+  .lm-neon__btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 28px; border-radius: 999px;
+    color: #eafcff; font-weight: 700; font-size: 14px; letter-spacing: .06em; text-decoration: none;
+    border: 1.5px solid var(--lm-teal);
+    box-shadow: 0 0 10px rgba(46,230,200,.45), inset 0 0 10px rgba(46,230,200,.25);
+    text-shadow: 0 0 8px rgba(46,230,200,.7);
+    transition: box-shadow .3s, background .3s;
+  }
+  .lm-neon__btn:hover { background: rgba(46,230,200,.12); box-shadow: 0 0 22px rgba(46,230,200,.75), inset 0 0 16px rgba(46,230,200,.4); }
+  .lm-neon__btn svg { width: 16px; height: 16px; transition: transform .25s; }
+  .lm-neon__btn:hover svg { transform: translateX(3px); }
+  .lm-neon__btn:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+
+  @media (max-width: 600px) { .lm-neon { padding: 46px 22px 40px; } }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-neon__logo, .lm-neon__title .f { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-neon" aria-label="Konzept, Design und Umsetzung">
+  <img class="lm-neon__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+  <h3 class="lm-neon__title">Konzept, <span class="f">Design</span> und Umsetzung</h3>
+  <p class="lm-neon__text">Landsberger Medienagentur — Ioan Meyer<br>© 2026 Copyright</p>
+  <a class="lm-neon__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+    Website der Agentur besuchen
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+</body>
+</html>
