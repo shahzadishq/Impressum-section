@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 15 Horizont</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 15 – Horizont ===== */
+  .lm-horizon {
+    --lm-cyan: #18c8ec;
+    --lm-teal: #2ee6c8;
+    --lm-blue: #1e8ff0;
+    --lm-ink: #1b1d20;
+    max-width: 760px;
+    margin: 0 auto;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #e7eaee;
+    box-shadow: 0 1px 0 #e7eaee inset, 0 26px 60px -30px rgba(20,60,90,.35);
+    text-align: center;
+  }
+
+  /* top: brand-coloured sky with a curved horizon line */
+  .lm-horizon__sky {
+    position: relative; isolation: isolate; overflow: hidden;
+    height: 150px;
+    background: linear-gradient(160deg, #1e8ff0 0%, #18c8ec 55%, #2ee6c8 100%);
+  }
+  .lm-horizon__glow {                  /* soft light patches drifting slowly */
+    position: absolute; z-index: -1; border-radius: 50%;
+    background: rgba(255,255,255,.28); filter: blur(28px);
+  }
+  .lm-horizon__glow--1 { width: 220px; height: 120px; left: 8%; top: -30px; animation: lm-horizon-drift 16s ease-in-out infinite alternate; }
+  .lm-horizon__glow--2 { width: 180px; height: 100px; right: 6%; top: 30px; background: rgba(255,255,255,.2); animation: lm-horizon-drift 20s ease-in-out infinite alternate-reverse; }
+  @keyframes lm-horizon-drift { to { transform: translate(60px, 18px); } }
+  .lm-horizon__sky::after {            /* light sheen that passes every few seconds */
+    content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -40%; width: 26%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.32), transparent);
+    transform: skewX(-20deg);
+    animation: lm-horizon-sweep 7s ease-in-out infinite;
+  }
+  @keyframes lm-horizon-sweep { 0% { left: -40%; } 45%, 100% { left: 125%; } }
+  .lm-horizon__curve { position: absolute; left: 0; bottom: -1px; width: 100%; height: 56px; display: block; }
+  .lm-horizon__curve path { fill: #fff; }
+
+  /* logo badge sits on the horizon */
+  .lm-horizon__badge {
+    position: relative; z-index: 2;
+    width: 116px; height: 116px; margin: -78px auto 0;
+    display: grid; place-items: center;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 16px 36px -12px rgba(0,40,80,.4), 0 0 0 6px #fff;
+    transition: transform .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .lm-horizon:hover .lm-horizon__badge { transform: translateY(-6px); }
+  .lm-horizon__badge img { width: 82px; height: auto; display: block; }
+
+  .lm-horizon__body { padding: 20px 40px 38px; }
+  .lm-horizon__title { margin: 0 0 14px; font-size: 26px; font-weight: 900; line-height: 1.2; color: var(--lm-ink); }
+  .lm-horizon__steps { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; padding: 0; list-style: none; }
+  .lm-horizon__steps li {
+    padding: 6px 14px; border-radius: 999px;
+    border: 1px solid #d6e4ec; background: #f5fafc;
+    font-size: 13px; font-weight: 700; color: #3f6b80;
+  }
+  .lm-horizon__text { margin: 0 0 24px; font-size: 15px; line-height: 1.6; color: #4b5057; letter-spacing: .02em; }
+
+  .lm-horizon__btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 15px 28px;
+    border-radius: 999px;
+    background: var(--lm-ink); color: #fff;
+    font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: background .25s, color .25s, transform .25s;
+  }
+  .lm-horizon__btn:hover { background: var(--lm-cyan); color: #000; transform: translateY(-2px); }
+  .lm-horizon__btn svg { width: 16px; height: 16px; transition: transform .25s; }
+  .lm-horizon__btn:hover svg { transform: translate(3px,-3px); }
+  .lm-horizon__btn:focus-visible { outline: 3px solid var(--lm-cyan); outline-offset: 3px; }
+
+  @media (max-width: 560px) {
+    .lm-horizon__sky { height: 120px; }
+    .lm-horizon__curve { height: 40px; }
+    .lm-horizon__badge { width: 100px; height: 100px; margin-top: -64px; }
+    .lm-horizon__badge img { width: 70px; }
+    .lm-horizon__body { padding: 18px 22px 32px; }
+    .lm-horizon__title { font-size: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-horizon__glow, .lm-horizon__sky::after { animation: none; }
+    .lm-horizon__sky::after { display: none; }
+    .lm-horizon__badge, .lm-horizon__btn { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-horizon" aria-label="Konzept, Design und Umsetzung">
+  <div class="lm-horizon__sky" aria-hidden="true">
+    <span class="lm-horizon__glow lm-horizon__glow--1"></span>
+    <span class="lm-horizon__glow lm-horizon__glow--2"></span>
+    <svg class="lm-horizon__curve" viewBox="0 0 800 56" preserveAspectRatio="none"><path d="M0 56 V30 Q400 -26 800 30 V56 Z"/></svg>
+  </div>
+  <div class="lm-horizon__badge"><img src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo"></div>
+  <div class="lm-horizon__body">
+    <h3 class="lm-horizon__title">Konzept, Design und Umsetzung</h3>
+    <ul class="lm-horizon__steps" aria-hidden="true"><li>Konzept</li><li>Design</li><li>Umsetzung</li></ul>
+    <p class="lm-horizon__text">Landsberger Medienagentur — Ioan Meyer<br>© 2026 Copyright</p>
+    <a class="lm-horizon__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+      Website der Agentur besuchen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>
+    </a>
+  </div>
+</section>
+
+</body>
+</html>
