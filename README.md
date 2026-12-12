@@ -1,8 +1,8 @@
-# Impressum – Agentur-Credit (30 Entwürfe)
+# Impressum – Agentur-Credit (35 Entwürfe)
 
-Thirty animated design options for the "Konzept, Design und Umsetzung" credit section on the Impressum page.
+Thirty-five animated design options for the "Konzept, Design und Umsetzung" credit section on the Impressum page.
 
-- `index.html` – shows all thirty designs together
+- `index.html` – shows all thirty-five designs together
 - `designs/01-welle.html` – light card with a flowing wave panel
 - `designs/02-spotlight.html` – cursor glow, the three steps light up on scroll
 - `designs/03-glas.html` – frosted glass card over slowly drifting colour blobs
@@ -33,11 +33,16 @@ Thirty animated design options for the "Konzept, Design und Umsetzung" credit se
 - `designs/28-register.html` – index card with tabs for Konzept, Design and Umsetzung
 - `designs/29-mosaik.html` – field of flat colour squares that pop in once, logo on a white tile
 - `designs/30-fusszeile.html` – dark three-column footer with a copyright bar
+- `designs/31-zweiton.html` – two flat halves, brand colour with title and white with name and button
+- `designs/32-abspann.html` – film-credits list with role, dotted leader and name, rows appear in turn
+- `designs/33-venn.html` – three overlapping flat circles for the three steps, logo in the middle
+- `designs/34-sucher.html` – only four viewfinder corner marks that move inward on hover
+- `designs/35-flaeche.html` – the whole block is one link that fills with flat brand colour on hover
 - `assets/lm-logo.png` – logo (cropped from a screenshot; swap in the original file for best sharpness)
 
 ## Using a design in WordPress / Elementor
 
-Each design file is self-contained. Copy the `<style>` block, the `<section>` and (for 02, 04, 07, 08, 17, 20, 21, 23, 25, 27, 28 and 29) the `<script>` into an HTML widget. Then:
+Each design file is self-contained. Copy the `<style>` block, the `<section>` and (for 02, 04, 07, 08, 17, 20, 21, 23, 25, 27, 28, 29, 31, 32 and 33) the `<script>` into an HTML widget. Then:
 
 1. Replace `../assets/lm-logo.png` with the logo URL from the media library.
 2. Check the agency link (`https://www.landsberger-medienagentur.de`) and change it if needed.

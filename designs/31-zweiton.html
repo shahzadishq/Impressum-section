@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 31 Zweiton</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 31 – Zweiton ===== */
+  .lm-duo {
+    --lm-cyan: #18c8ec;
+    --lm-ink: #1b1d20;
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: minmax(0,1fr) minmax(0,1fr);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e6ea;
+  }
+  /* left: solid brand colour with the title; a white block slides in behind the logo on scroll */
+  .lm-duo__left { position: relative; background: var(--lm-cyan); color: #fff; padding: 38px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 30px; }
+  .lm-duo__logo-wrap { position: relative; align-self: flex-start; padding: 12px 16px; }
+  .lm-duo__logo-wrap::before { content: ""; position: absolute; inset: 0; background: #fff; border-radius: 10px; transform: scaleX(0); transform-origin: left; transition: transform .6s cubic-bezier(.6,0,.2,1); }
+  .lm-duo.is-visible .lm-duo__logo-wrap::before { transform: scaleX(1); }
+  .lm-duo__logo { position: relative; width: 92px; height: auto; display: block; opacity: 0; transition: opacity .4s .45s; }
+  .lm-duo.is-visible .lm-duo__logo { opacity: 1; }
+  .lm-duo__title { margin: 0; font-size: 30px; font-weight: 900; line-height: 1.12; color: #fff; }
+
+  .lm-duo__right { background: #fff; padding: 38px 40px; display: flex; flex-direction: column; justify-content: flex-end; }
+  .lm-duo__label { margin: 0 0 10px; font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #8a9097; }
+  .lm-duo__text { margin: 0 0 22px; font-size: 16px; line-height: 1.6; color: #3f454c; letter-spacing: .02em; }
+  .lm-duo__btn {
+    align-self: flex-start;
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px;
+    background: var(--lm-ink); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: background .25s;
+  }
+  .lm-duo__btn:hover { background: #33373c; }
+  .lm-duo__btn svg { width: 16px; height: 16px; transition: transform .25s; }
+  .lm-duo__btn:hover svg { transform: translateX(3px); }
+  .lm-duo__btn:focus-visible { outline: 3px solid var(--lm-cyan); outline-offset: 3px; }
+
+  @media (max-width: 640px) {
+    .lm-duo { grid-template-columns: minmax(0,1fr); }
+    .lm-duo__left, .lm-duo__right { padding: 26px 22px; }
+    .lm-duo__title { font-size: 25px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-duo__logo-wrap::before { transform: none !important; transition: none; }
+    .lm-duo__logo { opacity: 1 !important; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-duo" aria-label="Konzept, Design und Umsetzung">
+  <div class="lm-duo__left">
+    <div class="lm-duo__logo-wrap"><img class="lm-duo__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo"></div>
+    <h3 class="lm-duo__title">Konzept, Design und Umsetzung</h3>
+  </div>
+  <div class="lm-duo__right">
+    <p class="lm-duo__label">Agentur</p>
+    <p class="lm-duo__text">Landsberger Medienagentur — Ioan Meyer<br>© 2026 Copyright</p>
+    <a class="lm-duo__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+      Website der Agentur besuchen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<script>
+(function () {
+  var el = document.querySelector('.lm-duo');
+  if (!el) return;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { el.classList.add('is-visible'); obs.disconnect(); } });
+    }, { threshold: 0.4 }).observe(el);
+  } else { el.classList.add('is-visible'); }
+})();
+</script>
+
+</body>
+</html>

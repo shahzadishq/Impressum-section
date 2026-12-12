@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 32 Abspann</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 32 – Abspann ===== */
+  .lm-roll {
+    --lm-cyan: #18c8ec;
+    --lm-ink: #1b1d20;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 36px 40px 32px;
+    background: #fff;
+    border: 1px solid #e2e6ea;
+    border-radius: 16px;
+  }
+  .lm-roll__head { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-bottom: 24px; }
+  .lm-roll__title { margin: 0; font-size: 26px; font-weight: 900; color: var(--lm-ink); line-height: 1.15; }
+  .lm-roll__logo { width: 84px; height: auto; display: block; }
+
+  /* film-credits rows: role ......... name, they rise in one after another */
+  .lm-roll__list { margin: 0 0 26px; padding: 0; list-style: none; }
+  .lm-roll__row {
+    display: flex; align-items: baseline; gap: 12px; padding: 10px 0; font-size: 16px;
+    opacity: 0; transform: translateY(8px); transition: opacity .45s, transform .45s;
+  }
+  .lm-roll.is-visible .lm-roll__row { opacity: 1; transform: none; }
+  .lm-roll.is-visible .lm-roll__row:nth-child(2) { transition-delay: .2s; }
+  .lm-roll.is-visible .lm-roll__row:nth-child(3) { transition-delay: .4s; }
+  .lm-roll.is-visible .lm-roll__row:nth-child(4) { transition-delay: .6s; }
+  .lm-roll__role { font-size: 12px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #8a9097; white-space: nowrap; }
+  .lm-roll__dots { flex: 1; border-bottom: 2px dotted #cfd6dc; transform: translateY(-4px); min-width: 20px; }
+  .lm-roll__name { font-weight: 700; color: var(--lm-ink); text-align: right; }
+
+  .lm-roll__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .lm-roll__copy { margin: 0; font-size: 14px; color: #6b7178; letter-spacing: .03em; }
+  .lm-roll__btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px;
+    background: var(--lm-ink); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: background .25s;
+  }
+  .lm-roll__btn:hover { background: #33373c; }
+  .lm-roll__btn svg { width: 16px; height: 16px; transition: transform .25s; }
+  .lm-roll__btn:hover svg { transform: translateX(3px); }
+  .lm-roll__btn:focus-visible { outline: 3px solid var(--lm-cyan); outline-offset: 3px; }
+
+  @media (max-width: 560px) {
+    .lm-roll { padding: 26px 22px; }
+    .lm-roll__title { font-size: 22px; }
+    .lm-roll__row { font-size: 15px; }
+    .lm-roll__row { flex-direction: column; gap: 2px; padding: 9px 0; border-bottom: 1px dotted #cfd6dc; }
+    .lm-roll__dots { display: none; }
+    .lm-roll__name { text-align: left; }
+    .lm-roll__role { letter-spacing: .12em; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-roll__row { opacity: 1 !important; transform: none !important; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-roll" aria-label="Konzept, Design und Umsetzung">
+  <div class="lm-roll__head">
+    <h3 class="lm-roll__title">Konzept, Design und Umsetzung</h3>
+    <img class="lm-roll__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+  </div>
+  <ul class="lm-roll__list">
+    <li class="lm-roll__row"><span class="lm-roll__role">Konzept</span><span class="lm-roll__dots" aria-hidden="true"></span><span class="lm-roll__name">Landsberger Medienagentur</span></li>
+    <li class="lm-roll__row"><span class="lm-roll__role">Design</span><span class="lm-roll__dots" aria-hidden="true"></span><span class="lm-roll__name">Landsberger Medienagentur</span></li>
+    <li class="lm-roll__row"><span class="lm-roll__role">Umsetzung</span><span class="lm-roll__dots" aria-hidden="true"></span><span class="lm-roll__name">Landsberger Medienagentur</span></li>
+    <li class="lm-roll__row"><span class="lm-roll__role">Inhaber</span><span class="lm-roll__dots" aria-hidden="true"></span><span class="lm-roll__name">Ioan Meyer</span></li>
+  </ul>
+  <div class="lm-roll__foot">
+    <p class="lm-roll__copy">© 2026 Copyright</p>
+    <a class="lm-roll__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+      Website der Agentur besuchen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<script>
+(function () {
+  var el = document.querySelector('.lm-roll');
+  if (!el) return;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { el.classList.add('is-visible'); obs.disconnect(); } });
+    }, { threshold: 0.3 }).observe(el);
+  } else { el.classList.add('is-visible'); }
+})();
+</script>
+
+</body>
+</html>

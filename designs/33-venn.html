@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 33 Venn</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 33 – Venn ===== */
+  .lm-venn {
+    --lm-cyan: #18c8ec;
+    --lm-teal: #2ee6c8;
+    --lm-blue: #1e8ff0;
+    --lm-ink: #1b1d20;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 34px 40px;
+    border: 1px solid #e2e6ea;
+    border-radius: 16px;
+    display: grid;
+    grid-template-columns: 250px minmax(0,1fr);
+    gap: 40px;
+    align-items: center;
+  }
+  /* three flat circles (Konzept, Design, Umsetzung) move together on scroll and overlap */
+  .lm-venn__art { position: relative; width: 250px; height: 230px; }
+  .lm-venn__c {
+    position: absolute; width: 140px; height: 140px; border-radius: 50%;
+    display: flex; justify-content: center; font-size: 11px; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--lm-ink);
+    mix-blend-mode: multiply;
+    transition: transform .9s cubic-bezier(.3,.7,.2,1);
+  }
+  .lm-venn__c--1 { left: 20px; top: 0; background: #bfe6ff; align-items: flex-start; padding-top: 30px; box-sizing: border-box; transform: translate(-18px,-14px); }
+  .lm-venn__c--2 { right: 20px; top: 0; background: #bff1fb; align-items: flex-start; padding-top: 30px; box-sizing: border-box; transform: translate(18px,-14px); }
+  .lm-venn__c--3 { left: 55px; bottom: 0; background: #c4f7ee; align-items: flex-end; padding-bottom: 26px; box-sizing: border-box; transform: translateY(18px); }
+  .lm-venn.is-visible .lm-venn__c { transform: none; }
+  .lm-venn__center {
+    position: absolute; left: 50%; top: 52%; transform: translate(-50%,-50%);
+    width: 70px; height: 70px; border-radius: 50%; background: #fff;
+    display: grid; place-items: center; box-shadow: 0 4px 14px rgba(20,30,40,.12);
+  }
+  .lm-venn__center img { width: 52px; height: auto; display: block; }
+
+  .lm-venn__title { margin: 0 0 12px; font-size: 28px; font-weight: 900; color: var(--lm-ink); line-height: 1.15; }
+  .lm-venn__text { margin: 0 0 22px; font-size: 15px; line-height: 1.6; color: #50565d; letter-spacing: .02em; }
+  .lm-venn__btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px;
+    background: var(--lm-ink); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: background .25s;
+  }
+  .lm-venn__btn:hover { background: #33373c; }
+  .lm-venn__btn svg { width: 16px; height: 16px; transition: transform .25s; }
+  .lm-venn__btn:hover svg { transform: translateX(3px); }
+  .lm-venn__btn:focus-visible { outline: 3px solid var(--lm-cyan); outline-offset: 3px; }
+
+  @media (max-width: 680px) {
+    .lm-venn { grid-template-columns: minmax(0,1fr); padding: 28px 22px; gap: 24px; }
+    .lm-venn__art { margin: 0 auto; }
+    .lm-venn__title { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-venn__c { transform: none !important; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-venn" aria-label="Konzept, Design und Umsetzung">
+  <div class="lm-venn__art">
+    <span class="lm-venn__c lm-venn__c--1" aria-hidden="true">Konzept</span>
+    <span class="lm-venn__c lm-venn__c--2" aria-hidden="true">Design</span>
+    <span class="lm-venn__c lm-venn__c--3" aria-hidden="true">Umsetzung</span>
+    <div class="lm-venn__center"><img src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo"></div>
+  </div>
+  <div>
+    <h3 class="lm-venn__title">Konzept, Design und Umsetzung</h3>
+    <p class="lm-venn__text">Landsberger Medienagentur — Ioan Meyer<br>© 2026 Copyright</p>
+    <a class="lm-venn__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+      Website der Agentur besuchen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<script>
+(function () {
+  var el = document.querySelector('.lm-venn');
+  if (!el) return;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { el.classList.add('is-visible'); obs.disconnect(); } });
+    }, { threshold: 0.4 }).observe(el);
+  } else { el.classList.add('is-visible'); }
+})();
+</script>
+
+</body>
+</html>
