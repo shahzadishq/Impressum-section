@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 23 Streifen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 23 – Streifen ===== */
+  .lm-stripes {
+    --lm-cyan: #18c8ec;
+    --lm-teal: #2ee6c8;
+    --lm-blue: #1e8ff0;
+    --lm-ink: #1b1d20;
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 150px minmax(0,1fr);
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e6ea;
+  }
+  /* three solid colour bars grow from the left, one after another */
+  .lm-stripes__bars { display: grid; grid-template-columns: repeat(3, 1fr); }
+  .lm-stripes__bars span { transform: scaleY(0); transform-origin: bottom; transition: transform .7s cubic-bezier(.3,.7,.2,1); }
+  .lm-stripes__bars span:nth-child(1) { background: var(--lm-blue); }
+  .lm-stripes__bars span:nth-child(2) { background: var(--lm-cyan); transition-delay: .15s; }
+  .lm-stripes__bars span:nth-child(3) { background: var(--lm-teal); transition-delay: .3s; }
+  .lm-stripes.is-visible .lm-stripes__bars span { transform: scaleY(1); }
+
+  .lm-stripes__body { padding: 36px 40px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 10px 26px; align-items: center; }
+  .lm-stripes__logo { width: 90px; height: auto; display: block; grid-row: span 2; }
+  .lm-stripes__title { margin: 0; font-size: 28px; font-weight: 900; color: var(--lm-ink); line-height: 1.15; }
+  .lm-stripes__steps { margin: 0; padding: 0; list-style: none; display: flex; gap: 16px; flex-wrap: wrap; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: #6b7178; }
+  .lm-stripes__steps li { display: flex; align-items: center; gap: 7px; }
+  .lm-stripes__steps li::before { content: ""; width: 9px; height: 9px; background: var(--c); }
+  .lm-stripes__foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 18px; padding-top: 20px; border-top: 1px solid #e2e6ea; }
+  .lm-stripes__text { margin: 0; font-size: 15px; line-height: 1.6; color: #50565d; letter-spacing: .02em; }
+  .lm-stripes__btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px;
+    background: var(--lm-ink); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: background .25s;
+  }
+  .lm-stripes__btn:hover { background: var(--lm-blue); }
+  .lm-stripes__btn svg { width: 16px; height: 16px; transition: transform .25s; }
+  .lm-stripes__btn:hover svg { transform: translateX(3px); }
+  .lm-stripes__btn:focus-visible { outline: 3px solid var(--lm-cyan); outline-offset: 3px; }
+
+  @media (max-width: 680px) {
+    .lm-stripes { grid-template-columns: minmax(0,1fr); }
+    .lm-stripes__bars { height: 14px; }
+    .lm-stripes__bars span { transform: scaleX(0); transform-origin: left; }
+    .lm-stripes.is-visible .lm-stripes__bars span { transform: scaleX(1); }
+    .lm-stripes__body { padding: 26px 22px; grid-template-columns: minmax(0,1fr); }
+    .lm-stripes__logo { grid-row: auto; width: 80px; }
+    .lm-stripes__title { font-size: 24px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-stripes__bars span { transform: none !important; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-stripes" aria-label="Konzept, Design und Umsetzung">
+  <div class="lm-stripes__bars" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="lm-stripes__body">
+    <img class="lm-stripes__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+    <h3 class="lm-stripes__title">Konzept, Design und Umsetzung</h3>
+    <ul class="lm-stripes__steps" aria-hidden="true">
+      <li style="--c:#1e8ff0">Konzept</li>
+      <li style="--c:#18c8ec">Design</li>
+      <li style="--c:#2ee6c8">Umsetzung</li>
+    </ul>
+    <div class="lm-stripes__foot">
+      <p class="lm-stripes__text">Landsberger Medienagentur — Ioan Meyer<br>© 2026 Copyright</p>
+      <a class="lm-stripes__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+        Website der Agentur besuchen
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var el = document.querySelector('.lm-stripes');
+  if (!el) return;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { el.classList.add('is-visible'); obs.disconnect(); } });
+    }, { threshold: 0.4 }).observe(el);
+  } else { el.classList.add('is-visible'); }
+})();
+</script>
+
+</body>
+</html>

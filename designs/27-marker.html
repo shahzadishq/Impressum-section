@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 27 Marker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 27 – Marker ===== */
+  .lm-mark {
+    --lm-cyan: #18c8ec;
+    --lm-mark: #bff1fb;     /* flat light cyan, like a highlighter */
+    --lm-ink: #1b1d20;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 10px 0;
+    display: grid;
+    grid-template-columns: minmax(0,1.3fr) minmax(0,1fr);
+    gap: 40px;
+    align-items: end;
+  }
+  .lm-mark__title { margin: 0; font-size: clamp(32px, 5vw, 48px); font-weight: 900; line-height: 1.12; color: var(--lm-ink); letter-spacing: -.01em; }
+  /* each highlighted word gets a flat marker stroke drawn in on scroll */
+  .lm-mark__hl {
+    background: linear-gradient(var(--lm-mark), var(--lm-mark)) left 82% / 0% 40% no-repeat;
+    padding: 0 4px; margin: 0 -4px;
+    transition: background-size .7s cubic-bezier(.6,0,.2,1);
+  }
+  .lm-mark.is-visible .lm-mark__hl { background-size: 100% 40%; }
+  .lm-mark.is-visible .lm-mark__hl:nth-of-type(2) { transition-delay: .5s; }
+  .lm-mark.is-visible .lm-mark__hl:nth-of-type(3) { transition-delay: 1s; }
+
+  .lm-mark__side { padding-left: 28px; border-left: 3px solid var(--lm-cyan); }
+  .lm-mark__logo { width: 84px; height: auto; display: block; margin-bottom: 14px; }
+  .lm-mark__text { margin: 0 0 20px; font-size: 15px; line-height: 1.6; color: #50565d; letter-spacing: .02em; }
+  .lm-mark__btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px;
+    background: var(--lm-ink); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: background .25s;
+  }
+  .lm-mark__btn:hover { background: #33373c; }
+  .lm-mark__btn svg { width: 16px; height: 16px; transition: transform .25s; }
+  .lm-mark__btn:hover svg { transform: translateX(3px); }
+  .lm-mark__btn:focus-visible { outline: 3px solid var(--lm-cyan); outline-offset: 3px; }
+
+  @media (max-width: 680px) {
+    .lm-mark { grid-template-columns: minmax(0,1fr); gap: 26px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-mark__hl { background-size: 100% 40% !important; transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-mark" aria-label="Konzept, Design und Umsetzung">
+  <h3 class="lm-mark__title"><span class="lm-mark__hl">Konzept</span>, <span class="lm-mark__hl">Design</span> und <span class="lm-mark__hl">Umsetzung</span></h3>
+  <div class="lm-mark__side">
+    <img class="lm-mark__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+    <p class="lm-mark__text">Landsberger Medienagentur — Ioan Meyer<br>© 2026 Copyright</p>
+    <a class="lm-mark__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+      Website der Agentur besuchen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<script>
+(function () {
+  var el = document.querySelector('.lm-mark');
+  if (!el) return;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { el.classList.add('is-visible'); obs.disconnect(); } });
+    }, { threshold: 0.4 }).observe(el);
+  } else { el.classList.add('is-visible'); }
+})();
+</script>
+
+</body>
+</html>

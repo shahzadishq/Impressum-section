@@ -1,8 +1,8 @@
-# Impressum – Agentur-Credit (20 Entwürfe)
+# Impressum – Agentur-Credit (30 Entwürfe)
 
-Twenty animated design options for the "Konzept, Design und Umsetzung" credit section on the Impressum page.
+Thirty animated design options for the "Konzept, Design und Umsetzung" credit section on the Impressum page.
 
-- `index.html` – shows all twenty designs together
+- `index.html` – shows all thirty designs together
 - `designs/01-welle.html` – light card with a flowing wave panel
 - `designs/02-spotlight.html` – cursor glow, the three steps light up on scroll
 - `designs/03-glas.html` – frosted glass card over slowly drifting colour blobs
@@ -23,11 +23,21 @@ Twenty animated design options for the "Konzept, Design und Umsetzung" credit se
 - `designs/18-bento.html` – bento tile grid with logo, title, year, name and button tiles
 - `designs/19-signal.html` – dark panel with a glowing location point and signal rings spreading out
 - `designs/20-wende.html` – card that flips on hover or tap: logo and title in front, name and button on the back
+- `designs/21-zeitleiste.html` – timeline whose line fills on scroll, the three points light up in turn
+- `designs/22-ticket.html` – ticket card with perforation, the logo stub shifts on hover
+- `designs/23-streifen.html` – three flat brand-colour stripes that grow in on scroll
+- `designs/24-visitenkarte.html` – business card lying at a slight angle that lifts on hover
+- `designs/25-ausklappen.html` – compact row with name and button, the three services fold out on click
+- `designs/26-minimal.html` – very reduced layout between two thin rules, link gets a colour underline on hover
+- `designs/27-marker.html` – large headline where a flat highlighter marks the three words in turn
+- `designs/28-register.html` – index card with tabs for Konzept, Design and Umsetzung
+- `designs/29-mosaik.html` – field of flat colour squares that pop in once, logo on a white tile
+- `designs/30-fusszeile.html` – dark three-column footer with a copyright bar
 - `assets/lm-logo.png` – logo (cropped from a screenshot; swap in the original file for best sharpness)
 
 ## Using a design in WordPress / Elementor
 
-Each design file is self-contained. Copy the `<style>` block, the `<section>` and (for 02, 04, 07, 08, 17 and 20) the `<script>` into an HTML widget. Then:
+Each design file is self-contained. Copy the `<style>` block, the `<section>` and (for 02, 04, 07, 08, 17, 20, 21, 23, 25, 27, 28 and 29) the `<script>` into an HTML widget. Then:
 
 1. Replace `../assets/lm-logo.png` with the logo URL from the media library.
 2. Check the agency link (`https://www.landsberger-medienagentur.de`) and change it if needed.

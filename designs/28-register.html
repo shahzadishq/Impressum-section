@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 28 Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 28 – Register ===== */
+  .lm-reg {
+    --lm-cyan: #18c8ec;
+    --lm-ink: #1b1d20;
+    --lm-sheet: #f2f6f8;
+    max-width: 860px;
+    margin: 0 auto;
+  }
+  /* folder tabs: Konzept / Design / Umsetzung switch a short line of text */
+  .lm-reg__tabs { display: flex; gap: 6px; padding-left: 22px; }
+  .lm-reg__tab {
+    font: inherit; font-size: 14px; font-weight: 700; color: #6b7178; cursor: pointer;
+    padding: 11px 20px; border: 0; border-radius: 10px 10px 0 0; background: #e3e9ed;
+    transition: background .25s, color .25s;
+  }
+  .lm-reg__tab:hover { color: var(--lm-ink); }
+  .lm-reg__tab[aria-selected="true"] { background: var(--lm-sheet); color: var(--lm-ink); box-shadow: inset 0 3px 0 var(--lm-cyan); }
+  .lm-reg__tab:focus-visible { outline: 3px solid var(--lm-cyan); outline-offset: 2px; }
+
+  .lm-reg__sheet { background: var(--lm-sheet); border-radius: 14px; padding: 32px 36px; display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px 28px; align-items: center; }
+  .lm-reg__logo { width: 96px; height: auto; display: block; grid-row: span 2; }
+  .lm-reg__title { margin: 0; font-size: 26px; font-weight: 900; color: var(--lm-ink); line-height: 1.15; }
+  .lm-reg__panel { margin: 0; font-size: 15px; color: #50565d; min-height: 1.6em; line-height: 1.6; }
+  .lm-reg__panel[hidden] { display: none; }
+  .lm-reg__panel:not([hidden]) { animation: lm-reg-in .35s ease both; }
+  @keyframes lm-reg-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+  .lm-reg__foot { grid-column: 1 / -1; display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; margin-top: 20px; padding-top: 20px; border-top: 1px solid #dbe2e7; }
+  .lm-reg__text { margin: 0; font-size: 15px; line-height: 1.6; color: #50565d; letter-spacing: .02em; }
+  .lm-reg__btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 8px;
+    background: var(--lm-ink); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: background .25s;
+  }
+  .lm-reg__btn:hover { background: #33373c; }
+  .lm-reg__btn svg { width: 16px; height: 16px; transition: transform .25s; }
+  .lm-reg__btn:hover svg { transform: translateX(3px); }
+  .lm-reg__btn:focus-visible { outline: 3px solid var(--lm-cyan); outline-offset: 3px; }
+
+  @media (max-width: 600px) {
+    .lm-reg__tabs { padding-left: 10px; gap: 4px; }
+    .lm-reg__tab { padding: 10px 12px; font-size: 13px; }
+    .lm-reg__sheet { grid-template-columns: minmax(0,1fr); padding: 24px 22px; }
+    .lm-reg__logo { grid-row: auto; width: 80px; }
+    .lm-reg__title { font-size: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-reg__panel:not([hidden]) { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-reg" aria-label="Konzept, Design und Umsetzung">
+  <div class="lm-reg__tabs" role="tablist" aria-label="Leistungen">
+    <button class="lm-reg__tab" type="button" role="tab" id="lm-reg-t1" aria-controls="lm-reg-p1" aria-selected="true">Konzept</button>
+    <button class="lm-reg__tab" type="button" role="tab" id="lm-reg-t2" aria-controls="lm-reg-p2" aria-selected="false" tabindex="-1">Design</button>
+    <button class="lm-reg__tab" type="button" role="tab" id="lm-reg-t3" aria-controls="lm-reg-p3" aria-selected="false" tabindex="-1">Umsetzung</button>
+  </div>
+  <div class="lm-reg__sheet">
+    <img class="lm-reg__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+    <h3 class="lm-reg__title">Konzept, Design und Umsetzung</h3>
+    <div>
+      <p class="lm-reg__panel" role="tabpanel" id="lm-reg-p1" aria-labelledby="lm-reg-t1">Idee &amp; Strategie für den Auftritt.</p>
+      <p class="lm-reg__panel" role="tabpanel" id="lm-reg-p2" aria-labelledby="lm-reg-t2" hidden>Gestaltung &amp; Marke, passend zum Unternehmen.</p>
+      <p class="lm-reg__panel" role="tabpanel" id="lm-reg-p3" aria-labelledby="lm-reg-t3" hidden>Code &amp; Launch der Website.</p>
+    </div>
+    <div class="lm-reg__foot">
+      <p class="lm-reg__text">Landsberger Medienagentur — Ioan Meyer<br>© 2026 Copyright</p>
+      <a class="lm-reg__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+        Website der Agentur besuchen
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var root = document.querySelector('.lm-reg');
+  if (!root) return;
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('.lm-reg__tab'));
+  function select(tab) {
+    tabs.forEach(function (t) {
+      var on = t === tab;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+  }
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      var n = tabs[(i + d + tabs.length) % tabs.length];
+      select(n); n.focus(); e.preventDefault();
+    });
+  });
+})();
+</script>
+
+</body>
+</html>

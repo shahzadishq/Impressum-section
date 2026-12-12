@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 21 Zeitleiste</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 21 – Zeitleiste ===== */
+  .lm-time {
+    --lm-cyan: #18c8ec;
+    --lm-ink: #1b1d20;
+    --lm-line: #e2e6ea;
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 36px 40px 34px;
+    border: 1px solid var(--lm-line);
+    border-radius: 16px;
+    background: #fff;
+  }
+  .lm-time__top { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+  .lm-time__logo { width: 84px; height: auto; display: block; }
+  .lm-time__title { margin: 0; font-size: 28px; font-weight: 900; color: var(--lm-ink); line-height: 1.15; }
+
+  /* timeline: line fills, then the three points light up one after another */
+  .lm-time__track { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); margin: 34px 0 30px; padding: 0; list-style: none; }
+  .lm-time__track::before, .lm-time__track::after {
+    content: ""; position: absolute; top: 8px; left: 8px; right: calc(33.33% - 8px); height: 2px; background: var(--lm-line);
+  }
+  .lm-time__track::after { background: var(--lm-cyan); transform: scaleX(0); transform-origin: left; transition: transform 1.6s cubic-bezier(.6,0,.2,1); }
+  .lm-time.is-visible .lm-time__track::after { transform: scaleX(1); }
+  .lm-time__step { position: relative; padding-top: 30px; }
+  .lm-time__step::before {
+    content: ""; position: absolute; top: 0; left: 0; width: 18px; height: 18px; border-radius: 50%;
+    background: #fff; border: 2px solid var(--lm-line); box-sizing: border-box; z-index: 1;
+    transition: background .3s, border-color .3s;
+  }
+  .lm-time.is-visible .lm-time__step::before { background: var(--lm-cyan); border-color: var(--lm-cyan); }
+  .lm-time.is-visible .lm-time__step:nth-child(2)::before { transition-delay: .75s; }
+  .lm-time.is-visible .lm-time__step:nth-child(3)::before { transition-delay: 1.5s; }
+  .lm-time__num { display: block; font-size: 12px; font-weight: 700; letter-spacing: .18em; color: #8a9097; }
+  .lm-time__word { display: block; margin-top: 4px; font-size: 18px; font-weight: 900; color: var(--lm-ink); }
+
+  .lm-time__foot { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; padding-top: 22px; border-top: 1px solid var(--lm-line); }
+  .lm-time__text { margin: 0; font-size: 15px; line-height: 1.6; color: #50565d; letter-spacing: .02em; }
+  .lm-time__btn {
+    display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 8px;
+    background: var(--lm-ink); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none;
+    transition: background .25s;
+  }
+  .lm-time__btn:hover { background: #33373c; }
+  .lm-time__btn svg { width: 16px; height: 16px; transition: transform .25s; }
+  .lm-time__btn:hover svg { transform: translateX(3px); }
+  .lm-time__btn:focus-visible { outline: 3px solid var(--lm-cyan); outline-offset: 3px; }
+
+  @media (max-width: 600px) {
+    .lm-time { padding: 28px 22px; }
+    .lm-time__title { font-size: 24px; }
+    .lm-time__word { font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-time__track::after, .lm-time__step::before { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-time" aria-label="Konzept, Design und Umsetzung">
+  <div class="lm-time__top">
+    <img class="lm-time__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+    <h3 class="lm-time__title">Konzept, Design und Umsetzung</h3>
+  </div>
+  <ol class="lm-time__track" aria-hidden="true">
+    <li class="lm-time__step"><span class="lm-time__num">01</span><span class="lm-time__word">Konzept</span></li>
+    <li class="lm-time__step"><span class="lm-time__num">02</span><span class="lm-time__word">Design</span></li>
+    <li class="lm-time__step"><span class="lm-time__num">03</span><span class="lm-time__word">Umsetzung</span></li>
+  </ol>
+  <div class="lm-time__foot">
+    <p class="lm-time__text">Landsberger Medienagentur — Ioan Meyer<br>© 2026 Copyright</p>
+    <a class="lm-time__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+      Website der Agentur besuchen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+</section>
+
+<script>
+(function () {
+  var el = document.querySelector('.lm-time');
+  if (!el) return;
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries, obs) {
+      entries.forEach(function (en) { if (en.isIntersecting) { el.classList.add('is-visible'); obs.disconnect(); } });
+    }, { threshold: 0.4 }).observe(el);
+  } else { el.classList.add('is-visible'); }
+})();
+</script>
+
+</body>
+</html>

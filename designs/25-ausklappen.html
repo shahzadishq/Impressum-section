@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 25 Ausklappen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 25 – Ausklappen ===== */
+  .lm-fold {
+    --lm-cyan: #18c8ec;
+    --lm-ink: #1b1d20;
+    --lm-line: #e2e6ea;
+    max-width: 860px;
+    margin: 0 auto;
+    border: 1px solid var(--lm-line);
+    border-radius: 14px;
+    background: #fff;
+  }
+  /* name and button always visible; the three steps fold out */
+  .lm-fold__row { display: flex; align-items: center; gap: 20px; padding: 22px 26px; flex-wrap: wrap; }
+  .lm-fold__logo { width: 72px; height: auto; display: block; }
+  .lm-fold__info { flex: 1 1 260px; }
+  .lm-fold__title { margin: 0 0 4px; font-size: 20px; font-weight: 900; color: var(--lm-ink); }
+  .lm-fold__text { margin: 0; font-size: 14px; line-height: 1.55; color: #50565d; letter-spacing: .02em; }
+  .lm-fold__actions { display: flex; align-items: center; gap: 10px; }
+  .lm-fold__btn {
+    display: inline-flex; align-items: center; gap: 9px; padding: 12px 18px; border-radius: 8px;
+    background: var(--lm-ink); color: #fff; font-weight: 700; font-size: 14px; text-decoration: none;
+    transition: background .25s;
+  }
+  .lm-fold__btn:hover { background: #33373c; }
+  .lm-fold__btn svg { width: 15px; height: 15px; transition: transform .25s; }
+  .lm-fold__btn:hover svg { transform: translateX(3px); }
+  .lm-fold__toggle {
+    width: 44px; height: 44px; border-radius: 8px; border: 1px solid var(--lm-line); background: #fff; cursor: pointer;
+    display: grid; place-items: center; color: var(--lm-ink); transition: border-color .25s, background .25s;
+  }
+  .lm-fold__toggle:hover { border-color: var(--lm-cyan); }
+  .lm-fold__toggle svg { width: 18px; height: 18px; transition: transform .35s; }
+  .lm-fold.is-open .lm-fold__toggle { background: var(--lm-cyan); border-color: var(--lm-cyan); color: #fff; }
+  .lm-fold.is-open .lm-fold__toggle svg { transform: rotate(180deg); }
+  .lm-fold__btn:focus-visible, .lm-fold__toggle:focus-visible { outline: 3px solid var(--lm-cyan); outline-offset: 3px; }
+
+  .lm-fold__panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .45s cubic-bezier(.3,.7,.2,1); }
+  .lm-fold.is-open .lm-fold__panel { grid-template-rows: 1fr; }
+  .lm-fold__inner { overflow: hidden; }
+  .lm-fold__steps { margin: 0; padding: 0 26px; list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--lm-line); }
+  .lm-fold__steps li { padding: 18px 16px 22px 0; }
+  .lm-fold__steps li + li { padding-left: 16px; border-left: 1px solid var(--lm-line); }
+  .lm-fold__steps b { display: block; font-size: 16px; font-weight: 900; color: var(--lm-ink); }
+  .lm-fold__steps span { display: block; margin-top: 3px; font-size: 13px; color: #6b7178; }
+  .lm-fold__steps i { display: block; font-style: normal; font-size: 12px; font-weight: 700; color: var(--lm-cyan); letter-spacing: .16em; margin-bottom: 4px; }
+
+  @media (max-width: 600px) {
+    .lm-fold__row { padding: 20px; }
+    .lm-fold__steps { grid-template-columns: minmax(0,1fr); padding: 0 20px; }
+    .lm-fold__steps li, .lm-fold__steps li + li { padding: 14px 0; border-left: 0; }
+    .lm-fold__steps li + li { border-top: 1px solid var(--lm-line); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .lm-fold__panel, .lm-fold__toggle svg { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<section class="lm-fold" aria-label="Konzept, Design und Umsetzung">
+  <div class="lm-fold__row">
+    <img class="lm-fold__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+    <div class="lm-fold__info">
+      <h3 class="lm-fold__title">Konzept, Design und Umsetzung</h3>
+      <p class="lm-fold__text">Landsberger Medienagentur — Ioan Meyer · © 2026 Copyright</p>
+    </div>
+    <div class="lm-fold__actions">
+      <a class="lm-fold__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+        Website der Agentur besuchen
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </a>
+      <button class="lm-fold__toggle" type="button" aria-expanded="false" aria-controls="lm-fold-panel" aria-label="Leistungen anzeigen">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+      </button>
+    </div>
+  </div>
+  <div class="lm-fold__panel" id="lm-fold-panel">
+    <div class="lm-fold__inner">
+      <ul class="lm-fold__steps">
+        <li><i>01</i><b>Konzept</b><span>Idee &amp; Strategie</span></li>
+        <li><i>02</i><b>Design</b><span>Gestaltung &amp; Marke</span></li>
+        <li><i>03</i><b>Umsetzung</b><span>Code &amp; Launch</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<script>
+(function () {
+  var el = document.querySelector('.lm-fold');
+  if (!el) return;
+  var btn = el.querySelector('.lm-fold__toggle');
+  btn.addEventListener('click', function () {
+    var open = el.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Leistungen ausblenden' : 'Leistungen anzeigen');
+  });
+})();
+</script>
+
+</body>
+</html>
