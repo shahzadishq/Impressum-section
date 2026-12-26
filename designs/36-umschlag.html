@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 36 Umschlag</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 36 – Umschlag ===== */
+  /* a letter slides up out of a flat envelope, once, on scroll */
+  .lm-mail {
+    --lm-blue: #1f8ef1;
+    --lm-cyan: #18c8ec;
+    --lm-mint: #2ee8c8;
+    --lm-ink: #1b1d20;
+    position: relative; max-width: 660px; margin: 0 auto; padding: 0 34px;
+    overflow: hidden; border-radius: 0 0 14px 14px; color: var(--lm-ink);
+  }
+  .lm-mail__back, .lm-mail__front { position: absolute; left: 0; width: 100%; display: block; }
+  .lm-mail__back { top: 60px; height: calc(100% - 60px); }
+  .lm-mail__front { bottom: 0; height: 150px; z-index: 2; pointer-events: none; }
+  .lm-mail__letter {
+    position: relative; z-index: 1; padding: 32px 36px 142px; background: #fff;
+    border: 1px solid #d5dde3; border-radius: 8px 8px 0 0;
+    transition: transform 1s cubic-bezier(.2,.8,.25,1) .15s;
+  }
+  .lm-mail.is-waiting .lm-mail__letter { transform: translateY(150px); }
+  .lm-mail__head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-bottom: 20px; margin-bottom: 22px; border-bottom: 1px solid #dfe5ea; }
+  .lm-mail__logo { width: 104px; height: auto; display: block; }
+  .lm-mail__title { margin: 0 0 8px; font-size: 27px; font-weight: 900; line-height: 1.2; }
+  .lm-mail__text { margin: 0; font-size: 15px; line-height: 1.6; color: #50565d; }
+  .lm-mail__btn { margin-top: 22px; }
+
+  .lm-mail__btn {
+    display: inline-flex; align-items: center; gap: 12px; padding: 13px 22px; border-radius: 8px;
+    background: var(--lm-ink); color: #fff; font-size: 15px; font-weight: 700; line-height: 1.2; text-decoration: none;
+    transition: background .25s;
+  }
+  .lm-mail__btn svg { width: 16px; height: 16px; flex: none; transition: transform .25s; }
+  .lm-mail__btn:hover { background: #33383e; }
+  .lm-mail__btn:hover svg { transform: translateX(4px); }
+  .lm-mail__btn:focus-visible { outline: 3px solid var(--lm-blue); outline-offset: 3px; }
+
+  @media (max-width: 560px) {
+    .lm-mail { padding: 0 16px; }
+    .lm-mail__letter { padding: 24px 20px 122px; }
+    .lm-mail__front { height: 124px; }
+    .lm-mail__title { font-size: 22px; }
+    .lm-mail__logo { width: 84px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lm-mail__letter, .lm-mail__btn, .lm-mail__btn svg { transition: none; } }
+</style>
+</head>
+<body>
+
+<section class="lm-mail" aria-label="Konzept, Design und Umsetzung">
+  <svg class="lm-mail__back" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 46 50 0l50 46v54H0Z" fill="#0f9fc0"/></svg>
+  <div class="lm-mail__letter">
+    <div class="lm-mail__head">
+      <img class="lm-mail__logo" src="../assets/lm-logo.png" alt="Landsberger Medienagentur Logo">
+      <p class="lm-mail__text">© 2026 Copyright</p>
+    </div>
+    <h3 class="lm-mail__title">Konzept, Design und Umsetzung</h3>
+    <p class="lm-mail__text">Landsberger Medienagentur — Ioan Meyer</p>
+    <a class="lm-mail__btn" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+      Website der Agentur besuchen
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </div>
+  <svg class="lm-mail__front" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0 50 62 100 0v100H0Z" fill="#18c8ec"/><path d="M0 100 50 50l50 50Z" fill="#4fd8f3"/></svg>
+</section>
+
+<script>
+  (function () {
+    var el = document.querySelector('.lm-mail');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.classList.add('is-waiting');
+    var io = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      el.classList.remove('is-waiting');
+    }, { threshold: .35 });
+    io.observe(el);
+  })();
+</script>
+
+</body>
+</html>

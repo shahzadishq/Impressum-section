@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Impressum Credit – 37 Bauplan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  body { margin: 0; padding: 48px 20px; background: #fff; font-family: "Lato", sans-serif; }
+
+  /* ===== Design 37 – Bauplan ===== */
+  /* technical drawing sheet: dimension lines around the logo, details in the title block */
+  .lm-plan {
+    --lm-blue: #1f8ef1;
+    --lm-cyan: #18c8ec;
+    --lm-mint: #2ee8c8;
+    --lm-ink: #1b1d20;
+    --lm-line: #1769c2;
+    max-width: 860px; margin: 0 auto; border: 2px solid var(--lm-line); background: #fff; color: var(--lm-ink);
+  }
+  .lm-plan__sheet { padding: 26px 20px 30px; }
+  .lm-plan__draw { display: block; width: 100%; max-width: 520px; margin: 0 auto; overflow: visible; }
+  .lm-plan__draw path { fill: none; stroke: var(--lm-line); stroke-width: 1.4; }
+  .lm-plan__draw .lm-plan__axis { stroke-dasharray: 14 5 3 5; opacity: .55; transition: opacity .8s 1.1s; }
+  .lm-plan__draw .lm-plan__dim { stroke-dasharray: 1; stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s cubic-bezier(.5,0,.2,1); }
+  .lm-plan__draw .lm-plan__dim--v { transition-delay: .35s; }
+  .lm-plan__draw text { fill: var(--lm-line); font-size: 14px; font-weight: 700; text-anchor: middle; transition: opacity .5s .9s; }
+  .lm-plan.is-waiting .lm-plan__dim { stroke-dashoffset: 1; }
+  .lm-plan.is-waiting .lm-plan__axis, .lm-plan.is-waiting text { opacity: 0; }
+
+  .lm-plan__block { display: grid; grid-template-columns: 1.55fr 1.35fr .8fr; gap: 2px; margin: 0; padding-top: 2px; background: var(--lm-line); }
+  .lm-plan__cell { padding: 14px 18px 16px; background: #fff; }
+  .lm-plan__cell--wide { grid-column: 1 / -1; }
+  .lm-plan__cell dt { margin-bottom: 4px; font-size: 13px; color: var(--lm-line); }
+  .lm-plan__cell dd { margin: 0; font-size: 16px; font-weight: 700; line-height: 1.4; }
+  .lm-plan__title { margin: 0; font-size: 26px; font-weight: 900; line-height: 1.2; }
+  .lm-plan__link {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 2px; padding: 17px 18px;
+    background: var(--lm-line); color: #fff; font-size: 16px; font-weight: 700; text-decoration: none; transition: background .25s;
+  }
+  .lm-plan__link svg { width: 20px; height: 20px; flex: none; transition: transform .25s; }
+  .lm-plan__link:hover { background: #0f4f97; }
+  .lm-plan__link:hover svg { transform: translateX(5px); }
+  .lm-plan__link:focus-visible { outline: 3px solid var(--lm-ink); outline-offset: 3px; }
+
+  @media (max-width: 640px) {
+    .lm-plan__block { grid-template-columns: 1fr 1fr; }
+    .lm-plan__cell--agency { grid-column: 1 / -1; }
+    .lm-plan__title { font-size: 21px; }
+    .lm-plan__draw text { font-size: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .lm-plan * { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<section class="lm-plan" aria-label="Konzept, Design und Umsetzung">
+  <div class="lm-plan__sheet">
+    <svg class="lm-plan__draw" viewBox="0 0 520 236" role="img" aria-label="Landsberger Medienagentur Logo">
+      <path class="lm-plan__axis" d="M50 134H470M260 44V226"/>
+      <image href="../assets/lm-logo.png" x="101" y="56" width="318" height="156"/>
+      <path d="M101 46V6M419 46V6M429 56H482M429 212H482"/>
+      <path class="lm-plan__dim" pathLength="1" d="M101 22H419"/>
+      <path class="lm-plan__dim lm-plan__dim--v" pathLength="1" d="M466 56V212"/>
+      <path d="M96 27 106 17M414 27 424 17M461 61 471 51M461 217 471 207"/>
+      <text x="260" y="14">317 px</text>
+      <text transform="translate(488 134) rotate(90)">155 px</text>
+    </svg>
+  </div>
+  <dl class="lm-plan__block">
+    <div class="lm-plan__cell lm-plan__cell--wide"><dt>Leistung</dt><dd><h3 class="lm-plan__title">Konzept, Design und Umsetzung</h3></dd></div>
+    <div class="lm-plan__cell lm-plan__cell--agency"><dt>Agentur</dt><dd>Landsberger Medienagentur</dd></div>
+    <div class="lm-plan__cell"><dt>Name</dt><dd>Ioan Meyer</dd></div>
+    <div class="lm-plan__cell"><dt>Copyright</dt><dd>© 2026</dd></div>
+  </dl>
+  <a class="lm-plan__link" href="https://www.landsberger-medienagentur.de" target="_blank" rel="noopener">
+    Website der Agentur besuchen
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+  </a>
+</section>
+
+<script>
+  (function () {
+    var el = document.querySelector('.lm-plan');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.classList.add('is-waiting');
+    var io = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      el.classList.remove('is-waiting');
+    }, { threshold: .35 });
+    io.observe(el);
+  })();
+</script>
+
+</body>
+</html>

@@ -1,8 +1,8 @@
-# Impressum – Agentur-Credit (35 Entwürfe)
+# Impressum – Agentur-Credit (40 Entwürfe)
 
-Thirty-five animated design options for the "Konzept, Design und Umsetzung" credit section on the Impressum page.
+Forty animated design options for the "Konzept, Design und Umsetzung" credit section on the Impressum page.
 
-- `index.html` – shows all thirty-five designs together
+- `index.html` – shows all forty designs together
 - `designs/01-welle.html` – light card with a flowing wave panel
 - `designs/02-spotlight.html` – cursor glow, the three steps light up on scroll
 - `designs/03-glas.html` – frosted glass card over slowly drifting colour blobs
@@ -38,11 +38,16 @@ Thirty-five animated design options for the "Konzept, Design und Umsetzung" cred
 - `designs/33-venn.html` – three overlapping flat circles for the three steps, logo in the middle
 - `designs/34-sucher.html` – only four viewfinder corner marks that move inward on hover
 - `designs/35-flaeche.html` – the whole block is one link that fills with flat brand colour on hover
+- `designs/36-umschlag.html` – envelope with a letter that slides out on scroll, carrying logo, name and button
+- `designs/37-bauplan.html` – technical drawing, dimension lines draw themselves around the logo, details sit in the title block
+- `designs/38-anzeigetafel.html` – departure board with split-flap letters that flip once into the three words
+- `designs/39-dialog.html` – short chat: the title is the question, the agency types and replies with name, year and link
+- `designs/40-puzzle.html` – four flat jigsaw pieces (the three steps and the logo) that join on scroll
 - `assets/lm-logo.png` – logo (cropped from a screenshot; swap in the original file for best sharpness)
 
 ## Using a design in WordPress / Elementor
 
-Each design file is self-contained. Copy the `<style>` block, the `<section>` and (for 02, 04, 07, 08, 17, 20, 21, 23, 25, 27, 28, 29, 31, 32 and 33) the `<script>` into an HTML widget. Then:
+Each design file is self-contained. Copy the `<style>` block, the `<section>` and (for 02, 04, 07, 08, 17, 20, 21, 23, 25, 27, 28, 29, 31, 32, 33 and 36–40) the `<script>` into an HTML widget. Then:
 
 1. Replace `../assets/lm-logo.png` with the logo URL from the media library.
 2. Check the agency link (`https://www.landsberger-medienagentur.de`) and change it if needed.
